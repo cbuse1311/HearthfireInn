@@ -1,0 +1,29 @@
+.garden-page .room-intro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.garden-page .room-card {
+    background: rgb(123, 120, 120);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.garden-page .room-card-content {
+    padding: 22px;
+}
+
+.garden-page .room-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.garden-page #room {
+    display: block;
+    width: 100%;
+    height: auto;
+}

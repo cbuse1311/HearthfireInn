@@ -1,0 +1,70 @@
+/* Guest information pages. Load after common.css. */
+.guest-page nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.guest-page .guest-book {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-items: center;
+    background: #f5efe3;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 15%);
+}
+
+.guest-book img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guest-book article {
+    padding: clamp(24px, 4vw, 52px);
+}
+
+.guest-book h2, .guest-book h3, .guest-book a {
+    color: #513328;
+}
+
+.guest-book h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+    margin: 0 0 20px;
+}
+
+.guest-book h3 {
+    margin: 22px 0 4px;
+}
+
+.guest-book p, .guest-book address {
+    margin: 0;
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.guest-book a {
+    display: inline-block;
+    margin-top: 26px;
+    font-weight: bold;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+    .guest-page .guest-book {
+        grid-template-columns: 1fr;
+    }
+
+    .guest-book img {
+        height: auto;
+        max-height: 390px;
+    }
+
+    .guest-page nav {
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+}

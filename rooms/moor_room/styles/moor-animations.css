@@ -1,0 +1,226 @@
+/* ========================================
+   BRONTE ROOM — ANIMATIONS
+======================================== */
+
+/* Ghost hand */
+#ghost-hand-wrap {
+    position: absolute;
+    top: 17%;
+    left: 8%;
+    width: 200px;
+    height: 200px;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+}
+
+#ghost-hand {
+    width: 180px;
+    height: auto;
+    display: block;
+    opacity: 0.4;
+    filter: blur(1px);
+}
+
+.animate-hand {
+    animation: ghostReveal 3s ease-in-out forwards;
+}
+
+@keyframes ghostReveal {
+    0% {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    30%,
+    70% {
+        transform: translateX(-30px);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+}
+
+/* Mirror shadow */
+.mirror-shadow {
+    position: absolute;
+    left: 14%;
+    top: 8%;
+    width: 500px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 25;
+    border: none;
+}
+
+.show-shadow {
+    animation: shadowAppear 3.5s ease-in-out forwards;
+}
+
+@keyframes shadowAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(10px) scale(0.96);
+        filter: blur(6px);
+    }
+
+    35% {
+        opacity: 0.42;
+        transform: translateX(0) scale(1);
+        filter: blur(3px);
+    }
+
+    65% {
+        opacity: 0.36;
+        transform: translateX(-4px) scale(1.01);
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-12px) scale(1.03);
+        filter: blur(8px);
+    }
+}
+
+.show-mirror-glint {
+    animation: mirrorGlint 1.4s ease-in-out forwards;
+}
+
+@keyframes mirrorGlint {
+    0% {
+        opacity: 0;
+        transform: translateX(-20%) scale(0.8);
+    }
+
+    35% {
+        opacity: 0.65;
+    }
+
+    70% {
+        opacity: 0.2;
+        transform: translateX(20%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(45%) scale(1.05);
+    }
+}
+
+
+
+
+/* Fireplace portal. Keep the four-second fade in sync with moor.js. */
+.room-wrapper.portal-active {
+    --hearth-x: 61%;
+    --hearth-y: 45%;
+    isolation: isolate;
+    overflow: hidden;
+    background: #000;
+}
+.room-wrapper.portal-active > .hotspot {
+    pointer-events: none;
+}
+.room-wrapper.portal-active .fireplace-flames,
+.room-wrapper.portal-active #discovery-counter {
+    animation: hearthEmbers .55s ease-out forwards;
+}
+@keyframes hearthEmbers {
+    to { opacity: 0; }
+}
+
+/* A single acceleration curve avoids sudden changes in angular speed. */
+.room-wrapper.portal-active #room {
+    transform-origin: var(--hearth-x) var(--hearth-y);
+    will-change: transform, opacity;
+    animation: roomSwirlIntoPortal 3.35s .45s cubic-bezier(.64,0,.88,.49) both,
+               hearthDim 3.25s .45s ease-in both;
+}
+@keyframes roomSwirlIntoPortal {
+    from { transform: rotate(0deg) scale(1); }
+    to   { transform: rotate(285deg) scale(.045); }
+}
+@keyframes hearthDim {
+    0%, 22% { opacity: 1; }
+    72% { opacity: .55; }
+    100% { opacity: 0; }
+}
+
+/* Feather the perimeter before the room starts turning. */
+.room-wrapper.portal-active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 29;
+    background: radial-gradient(ellipse closest-side at var(--hearth-x) var(--hearth-y),
+                transparent 22%, rgba(0,0,0,.42) 66%, black 100%);
+    animation: hearthEdges 1.35s ease-out both;
+}
+@keyframes hearthEdges {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+#blackhole, #portal-fade {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+}
+.room-wrapper.portal-active #blackhole {
+    display: block;
+    left: var(--hearth-x);
+    top: var(--hearth-y);
+    width: 42%;
+    aspect-ratio: 1;
+    z-index: 30;
+    background: radial-gradient(circle closest-side, black 12%, rgba(0,0,0,.78) 33%, transparent 100%);
+    animation: blackholeGrow 3.7s ease-in both;
+}
+@keyframes blackholeGrow {
+    from { transform: translate(-50%,-50%) scale(.05); opacity: 0; }
+    35% { opacity: 1; }
+    to { transform: translate(-50%,-50%) scale(2.3); opacity: 1; }
+}
+.room-wrapper.portal-active #portal-fade {
+    display: block;
+    inset: 0;
+    background: black;
+    z-index: 40;
+    animation: fadeToBlack 4s linear both;
+}
+@keyframes fadeToBlack {
+    0%, 48% { opacity: 0; }
+    76% { opacity: .46; }
+    95%, 100% { opacity: 1; }
+}
+/* Cover the surrounding page, including the footer, before navigation. */
+body.hearth-transition::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: black;
+    animation: hearthCurtain 4s linear both;
+}
+@keyframes hearthCurtain {
+    0%, 68% { opacity: 0; }
+    96%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .room-wrapper.portal-active #room { animation: hearthDim 3s ease-in both; }
+    .room-wrapper.portal-active #blackhole { display: none; }
+}
+
+.reveal-carving {
+    opacity: 1;
+}
+
+/* Future portal ideas: sound, pulsing glow, screen shake, and embers. */
+/* Wardrobe frames are timed by JavaScript. */
+.wardrobe-open .wardrobe-reveal { visibility: visible; }
+.portal-active .wardrobe-reveal { display: none; }

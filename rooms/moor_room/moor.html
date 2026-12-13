@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Moor Room</title>
+    <link rel="stylesheet" href="../../styles/common.css">
+
+    <link rel="stylesheet" href="styles/moor.css">
+    <link rel="stylesheet" href="styles/moor-animations.css">
+</head>
+
+<body class="moor-page">
+
+    <header>
+        <h1>The Moor Room</h1>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="moor.html">The Moor Room</a>
+            <a href="../garden_room/garden.html">The Garden Room</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section class="room-intro">
+            <h2>The Moor Room</h2>
+            <p>
+                This room draws visitors into the isolated world of storm-beaten moors, restless spirits,
+                destructive love, and memories that refuse to remain buried.
+            </p>
+            
+        </section>
+
+        <div class="room-card">
+            <div class="room-card-content">
+                <div class="room-wrapper">
+                    <img src="images/moorRoom.png" alt="Moor Room" id="room">
+                    <span id="discovery-counter" class="discovery-counter" role="status">0/7</span>
+
+                    <!-- DRESSER -->
+                    <button class="hotspot hotspot-dresser" onclick="showDresserOverlay()"
+                        aria-label="Open dresser discovery"></button>
+                    <div id="dresser-overlay" class="dresser-overlay" onclick="closeDresserOverlay()">
+                        <button class="close-overlay" onclick="closeDresserOverlay()">X</button>
+
+                        <h3>Hidden Letters</h3>
+                        <p>
+                            "I have got the time on with writing for twenty minutes; but my companion is impatient and proposes
+							that we...have a scamper on the moors, under its shelter"
+                        </p>
+                        <img src="images/man.png" alt="Wild Man">
+                    </div>
+
+                    <!-- WARDROBE -->
+                    <button class="hotspot hotspot-wardrobe" onclick="showWardrobeOverlay()"
+                        aria-label="Open wardrobe discovery" aria-expanded="false"></button>
+
+                    <div class="wardrobe-reveal" aria-hidden="true">
+                        <canvas id="wardrobe-canvas" width="366" height="540"></canvas>
+                    </div>
+                    <!-- GUEST BOOK -->
+                    <!-- BOOK HOTSPOT -->
+                    <div class="hotspot hotspot-book" onclick="showBookOverlay()"></div>
+
+                    <!-- BOOK OVERLAY -->
+                    <div id="book-overlay" class="book-overlay" onclick="closeBookOverlay()">
+                        <span class="close-book" onclick="closeBookOverlay()"> &times;</span>
+
+                        <img src="images/moor_guestbook.png" alt="Guest Book" class="book-image">
+                    </div>
+
+
+
+
+
+                    <!-- BED -->
+                    <!-- BED HOTSPOT -->
+                    <button class="hotspot hotspot-bed" onclick="showBedOverlay()" aria-label="Examine the bed">
+                    </button>
+
+                    <!-- BED OVERLAY -->
+                    <div id="bed-overlay" class="bed-overlay">
+
+                        <button class="close-overlay" onclick="closeBedOverlay()" aria-label="Close bed discovery">
+                            X
+                        </button>
+
+                        <div class="bed-headboard">
+
+                            <img src="images/moor-headboard-blank.png"
+                                alt="A close view of an old, scratched oak headboard" class="bed-headboard-image">
+
+
+
+                            <div class="bed-carvings">
+
+                                <img src="images/headboard-handcarved.svg" class="bed-carving"
+                                    id="bed-carving" alt="Names carved into the wood">
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    <!-- END BED OVERLAY -->
+
+
+                    <!-- WINDOW -->
+                    <button class="hotspot hotspot-window" onclick="showGhostHand()"
+                        aria-label="Reveal the window discovery"></button>
+
+                    <div id="ghost-hand-wrap">
+                        <img src="images/hand.png" id="ghost-hand" alt="">
+                    </div>
+                    <audio id="let-me-in-audio" src="audio/let-me-in.mp3"></audio>
+                    <!-- WASHSTAND -->
+                    <button class="hotspot hotspot-washstand" onclick="showWashstandAnimation()"
+                        aria-label="Examine the washstand"></button>
+
+                    <img id="basin-animation" class="basin-animation" src="images/basin-reflection-blue.gif" alt=""
+                        onclick="closeWashstandAnimation()">
+
+                    <!-- MIRROR -->
+                    <button class="hotspot hotspot-mirror" onclick="showMirrorShadow()"
+                        aria-label="Reveal the mirror discovery"></button>
+
+                    <div id="mirror-glint" class="mirror-glint" aria-hidden="true"></div>
+
+                    <img id="mirror-shadow" class="mirror-shadow" src="images/man-shadow.png" alt="">
+
+                    <!-- FIREPLACE -->
+                    <img src="images/fireplaceflames.gif" alt="Fireplace Flames" class="fireplace-flames">
+
+                    <button class="hotspot hotspot-fireplace" onclick="openFireplacePortal()"
+                        aria-label="Open the fireplace portal"></button>
+
+                    <!-- FIREPLACE PORTAL EFFECTS -->
+                    <div id="blackhole"></div>
+                    <div id="portal-fade"></div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <footer>
+            The Hearthfire Inn — Moor Room
+        </footer>
+<script src="scripts/moor.js"></script>
+</body>
+
+</html>

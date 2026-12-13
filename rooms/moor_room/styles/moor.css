@@ -1,0 +1,341 @@
+/* ========================================
+   BRONTE ROOM — LAYOUT AND INTERACTIONS
+======================================== */
+
+.moor-page .container {
+    width: 95%;
+    max-width: 1300px;
+}
+
+.room-intro {
+    max-width: 900px;
+    margin-bottom: 25px;
+}
+
+.room-card {
+    background: rgb(123, 120, 120);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.room-card-content {
+    padding: 22px;
+}
+
+.room-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#room {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.1s;
+}
+
+/* Shared hotspot behavior */
+.hotspot {
+    position: absolute;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: default;
+    z-index: 200;
+}
+
+.hotspot:focus-visible {
+    outline: 2px solid #f5ead8;
+}
+
+/* Hotspot positions */
+.hotspot-mirror {
+    top: 43%;
+    left: 94%;
+    width: 6%;
+    height: 18%;
+}
+
+/* Position the faint flash over the mirror */
+.mirror-glint {
+    position: absolute;
+
+    top: 43%;
+    left: 94%;
+
+    width: 6%;
+    height: 18%;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 210;
+
+    background: linear-gradient(115deg,
+            transparent 25%,
+            rgba(225, 235, 225, 0.7) 48%,
+            transparent 65%);
+
+    filter: blur(2px);
+}
+
+.hotspot-wardrobe {
+    top: 18%;
+    left: 29%;
+    width: 14%;
+    height: 40%;
+}
+
+.hotspot-window {
+    top: 9%;
+    left: 5%;
+    width: 13%;
+    height: 32%;
+}
+
+.hotspot-bed {
+    top: 38%;
+    left: 70%;
+    width: 16%;
+    height: 23%;
+    z-index: 10;
+}
+
+.hotspot-fireplace {
+    top: 34%;
+    left: 54%;
+    width: 14%;
+    height: 18%;
+    cursor: default;
+    z-index: 30;
+}
+
+.hotspot-washstand {
+    top: 37%;
+    left: 19%;
+    width: 12%;
+    height: 13%;
+}
+
+.hotspot-book {
+    top: 66%;
+    left: 7%;
+    width: 14%;
+    height: 12%;
+}
+
+.hotspot-dresser {
+    top: 59%;
+    left: 85%;
+    width: 15%;
+    height: 35%;
+}
+
+.fireplace-flames {
+    position: absolute;
+    top: 46%;
+    left: 58%;
+    width: 6%;
+    height: auto;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.9;
+    mix-blend-mode: screen;
+}
+
+/* Shared overlay controls */
+.close-overlay {
+    float: right;
+    background: none;
+    border: none;
+    color: #8d621e;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Dresser */
+.dresser-overlay {
+    display: none;
+    position: absolute;
+    top: 22%;
+    left: 55%;
+    width: 260px;
+    padding: 20px;
+    background: transparent;
+    color: #f5ead8;
+    z-index: 100;
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, .9), 0 0 12px rgba(0, 0, 0, .8);
+}
+
+.dresser-overlay img {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 15px auto 0;
+}
+
+/* Bed */
+.bed-overlay {
+    display: none;
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 1100px;
+
+    padding: 0;
+    background: transparent;
+    border: none;
+
+    z-index: 300;
+    overflow: hidden;
+}
+
+.bed-headboard {
+    position: relative;
+    width: 100%;
+
+    background-color: #120b08;
+    border-radius: 10px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.bed-headboard-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+}
+
+.bed-overlay .close-overlay {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+
+    float: none;
+
+    color: #d8b27a;
+    font-size: 28px;
+    z-index: 20;
+
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+.bed-carvings {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bed-carving {
+
+    position: absolute;
+
+    width: 72%;
+
+    left: 14%;
+    top: 24%;
+
+    opacity: 0.05;
+    transition: opacity 4s ease;
+
+    pointer-events: none;
+}
+
+
+/* Guest book */
+.book-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .55);
+    z-index: 500;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-image {
+    width: 80%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.close-book {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Wardrobe animation: local composited frames */
+.wardrobe-reveal { position:absolute; inset:0; pointer-events:none; z-index:5; visibility:hidden; }
+#wardrobe-canvas { position:absolute; left:21.979965%; top:15.641855%; width:21.567472%; height:58.252427%; }
+
+/* Washstand basin  */
+.basin-animation {
+    display: none;
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70%;
+    max-width: 768px;
+    height: auto;
+
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+
+    cursor: pointer;
+    z-index: 300;
+}
+
+/* Keep open information panels above the room hotspots */
+.dresser-overlay,
+.bed-overlay,
+.washstand-overlay {
+    z-index: 300;
+}
+
+@media (max-width: 800px) {
+    #room {
+        height: auto;
+    }
+
+    .bed-overlay {
+        width: 90%;
+        max-height: 90%;
+    }
+}
+
+/* Discovery counter */
+.discovery-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    color: rgba(245, 234, 216, 0.65);
+    font-size: 16px;
+    font-weight: normal;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    z-index: 220;
+}
+
+.room-wrapper.portal-active .discovery-counter {
+    display: none;
+}

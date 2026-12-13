@@ -1,0 +1,128 @@
+body {
+    margin:0;
+    background:#101215;
+    display:grid;
+    place-items:center;
+    height:100dvh
+}
+
+main {
+    position:relative;
+    width:min(100vw,177.87dvh)
+}
+
+img,canvas {
+    width:100%;
+    display:block
+}
+
+canvas {
+    position:absolute;
+    inset:0;
+    height:100%;
+    pointer-events:none
+}
+
+main {
+    overflow:hidden;
+    background:#160f09
+}
+
+#outside {
+    position:relative;
+    transform-origin:78.8% 43.6%
+}
+
+#room,#glass,#house {
+    position:absolute;
+    inset:0
+}
+
+#room {
+    opacity:0;
+    object-fit:cover;
+    height:100%
+}
+
+#house {
+    left:65.8%;
+    top:24%;
+    width:33%;
+    height:25%;
+    background:none;
+    border:0;
+    cursor:default
+}
+
+#house:focus-visible {
+    outline:1px solid ivory
+}
+
+#glass {
+    opacity:0;
+    pointer-events:none;
+    background:linear-gradient(118deg,#bacfde52,transparent 42%,#b0c4d127 71%,transparent),linear-gradient(90deg,transparent 31%,#16100d 31.3%,#362a20 33%,#130f0b 33.3%,transparent 33.6%,transparent 76%,#130e09 76.3%,#39291c 78%,#100b08 78.4%,transparent 78.6%),linear-gradient(transparent 57%,#413123 57.3%,#100c09 60%,transparent 60.4%);
+    box-shadow:inset 0 0 0 2vw #211810,inset 0 0 6vw 2vw #0c0908;
+    transform-origin:55% 32%
+}
+
+html {
+    background:black
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    body::after {
+        content:"";
+        position:fixed;
+        inset:0;
+        background:black;
+        pointer-events:none;
+        z-index:10;
+        animation:moorArrival 3s ease-in-out forwards
+    }
+    @keyframes moorArrival {
+        from {
+            opacity:1
+        }
+        to {
+            opacity:0;
+            visibility:hidden
+        }
+    }
+}
+
+/* Keep the exit above the scene and below the opening fade. */
+.inn-return {
+    position: absolute;
+    right: 1.6%;
+    bottom: 1.8%;
+    z-index: 5;
+    padding: 10px 14px;
+    color: #ead7b6;
+    font: italic clamp(15px, 1.3vw, 20px)/1.5 Georgia, serif;
+    text-decoration: none;
+    text-shadow: 0 1px 3px black, 0 0 7px #180f08;
+    background: radial-gradient(ellipse, #160e09a6, transparent 75%);
+    transition: color .25s;
+}
+
+.inn-return:hover,
+.inn-return:focus-visible {
+    color: #fff9ed;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* The existing script hides the house button when the journey begins. */
+#house[hidden] ~ .inn-return {
+    animation: returnDuringJourney 9s ease-in-out;
+}
+
+@keyframes returnDuringJourney {
+    0%, 100% { opacity: 1; visibility: visible; }
+    5%, 91% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #house[hidden] ~ .inn-return { animation: none; }
+}

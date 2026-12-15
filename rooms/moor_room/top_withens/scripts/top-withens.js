@@ -134,7 +134,9 @@ function journey(s){
     glass.opacity=b*(1-ease((s-6.4)/1.7));
     glass.transform='scale('+(1+.04*b+2.4*c)+')';
     spirit.clearRect(0,0,1672,940);
-    if (s >= closingStart) writeClosingLine(s - closingStart);
+    // Start the movie only after Cathy's indoor apparition has fully dissolved.
+    if (s >= 15.1 && !awakeningStarted) startAwakening();
+    if (closingStart !== null && s >= closingStart) writeClosingLine(s - closingStart);
     if(s<4){
         spirit.globalAlpha=.36*sin(Math.PI*s/4)**2;
         spirit.drawImage(veil,-540+s*390,360-42*s,660,440);
@@ -194,7 +196,51 @@ function passage(p){
 // The same cues drive the pen sounds and the writing on the wall.
 const closingLine = "More to come...";
 const penTimes = [0,.38,.60,.78,1,1.21,1.45,1.68,1.95,2.16,2.40,2.76,3.28,3.69,4.10];
-const closingStart = 19.5;
+let closingStart = null;
+let awakeningStarted = false;
+let awakeningFinished = false;
+let awakeningTimeout;
+let playClosingSounds = () => {};
+let playAwakeningWriting = () => {};
+
+// The muted inline movie can start automatically, even after the initial click
+// is no longer a browser user-activation event.
+function startAwakening() {
+    awakeningStarted = true;
+    const video = get('awakening');
+    video.muted = true;
+    video.defaultMuted = true;
+
+    function finish(success) {
+        if (awakeningFinished) return;
+        awakeningFinished = true;
+        clearTimeout(awakeningTimeout);
+        if (!success) {
+            video.pause();
+            video.classList.remove('is-playing');
+        }
+        // Preserve the final video frame on success; fall back to the still on error.
+        const pause = .75;
+        closingStart = (performance.now() - begin) / 1000 + pause;
+        playClosingSounds(pause);
+    }
+
+    video.addEventListener('playing', () => {
+        if (awakeningFinished) return;
+        video.classList.add('is-playing');
+        playAwakeningWriting();
+    }, { once: true });
+    video.addEventListener('ended', () => finish(true), { once: true });
+    video.addEventListener('error', () => finish(false), { once: true });
+
+    // A missing or stalled movie must never prevent the closing message.
+    awakeningTimeout = setTimeout(() => finish(false), 20000);
+    if (video.error) {
+        finish(false);
+        return;
+    }
+    video.play().catch(() => finish(false));
+}
 
 function writeClosingLine(seconds) {
     spirit.save();
@@ -256,16 +302,16 @@ function soundtrack(){
         }
     }
     writing(8);writing(10);
-    writing(16.5);
-    penTimes.forEach((offset, i) => {
-        if (closingLine[i] === " ") return;
-        const at = closingStart + offset;
-        noise(at, i >= 12 ? .065 : .17, 3100, .045);
-        if (i < 12) noise(at + .075, .095, 3700, .027);
-    });
-    let next=24.8;
-    function schedule(){
-        if(audio.currentTime+1>start+next){writing(next);next+=1.6+random()*1.3}
-    }
-    setInterval(schedule,300);
+    // Synchronize the remaining pen sounds to actual media playback, rather
+    // than a fixed clock that can get out of step when the video buffers.
+    playAwakeningWriting = () => writing(audio.currentTime - start + .25);
+    playClosingSounds = delay => {
+        const closingCue = audio.currentTime - start + delay;
+        penTimes.forEach((offset, i) => {
+            if (closingLine[i] === " ") return;
+            const at = closingCue + offset;
+            noise(at, i >= 12 ? .065 : .17, 3100, .045);
+            if (i < 12) noise(at + .075, .095, 3700, .027);
+        });
+    };
 }

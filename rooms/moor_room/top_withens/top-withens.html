@@ -20,7 +20,17 @@
         <div id="glass"></div>
         <canvas id="spirit" width="1672" height="940"></canvas>
         <button id="house" aria-label="Approach the farmhouse"></button>
+        <button type="button" class="inn-return author-link" onclick="document.getElementById('author-dialog').showModal()">About the Author</button>
         <a class="inn-return" href="../../../rooms.html">Return to the Inn</a>
+        <dialog id="author-dialog" aria-labelledby="author-title">
+            <form method="dialog"><button class="author-close" aria-label="Close biography" autofocus>×</button></form>
+            <h2 id="author-title">Emily Brontë</h2>
+            <p class="author-dates">1818–1848</p>
+            <p>Emily Brontë grew up in Haworth, Yorkshire, where the wild moorland surrounding her home became a lasting presence in her poetry and fiction.</p>
+            <p>In 1847, she published her only novel, <em>Wuthering Heights</em>, under the pen name Ellis Bell. Its haunting landscape, fierce passions and restless spirits continue to captivate readers.</p>
+            <p>Top Withens, a remote farmhouse on the moors, is traditionally associated with the novel, although its direct influence on Emily is uncertain.</p>
+            <p class="author-note">In this portal, Cathy entering Emily is an imaginative interpretation of the relationship between an author and her creation.</p>
+        </dialog>
     </main>
 </body>
 </html>
